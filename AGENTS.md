@@ -1,7 +1,5 @@
 # Key hints for Herdr
 
-<!-- Change with .forgejo/workflows/ci.yml: the commands and versions under Checks are its. -->
-
 A Herdr plugin (`herdr-plugin.toml`): the popup is `key_hints.py`, a single Python file that `run` starts, and the
 macOS hold card is a Swift watcher (`watcher/`) that `watcher/setup.sh` builds and installs as a LaunchAgent.
 
