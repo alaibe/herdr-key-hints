@@ -1,21 +1,27 @@
 # Key hints for Herdr
 
+<!-- Change with .forgejo/workflows/ci.yml: the commands and versions under Checks are its. -->
+
 A Herdr plugin (`herdr-plugin.toml`): the popup is `key_hints.py`, a single Python file that `run` starts, and the
 macOS hold card is a Swift watcher (`watcher/`) that `watcher/setup.sh` builds and installs as a LaunchAgent.
 
 ## Checks
 
-- CI runs these on every push, from the repository root, with Python 3.11 and ruff 0.17.5:
+- Before you finish, run what CI runs on every push, from the repository root; `uv` fetches the ruff and Python that
+  `ci.yml` pins:
 
   ```bash
-  ruff format --diff
-  ruff check
-  python3 -m unittest discover tests
+  uvx ruff@0.17.5 format --diff
+  uvx ruff@0.17.5 check
+  uv run --no-project --python 3.11 python -m unittest discover tests
   swift format lint --strict --recursive .
   ```
 
-- On the shell scripts: `bash -n`, `shfmt -d -i 4 -ci -bn` and `shellcheck -S warning`.
-- `ruff format` and `swift format format --in-place --recursive .` fix the formatting.
+- On every script with a sh or bash shebang (`run`, `watcher/setup.sh`): `bash -n`, `shfmt -d -i 4 -ci -bn` and
+  `shellcheck -S warning`.
+- CI has no Mac, so it never compiles the watcher: after changing `watcher/main.swift`, also run
+  `swiftc -swift-version 5 -typecheck watcher/main.swift`.
+- `uvx ruff@0.17.5 format` and `swift format format --in-place --recursive .` fix the formatting.
 
 ## Rules
 
