@@ -44,8 +44,13 @@ delay = 0.45
 
 ## Development
 
-Python 3.11 and ruff 0.17.5; on macOS, Swift for the watcher. `python3 -m unittest discover tests` runs the tests, and
-`AGENTS.md` lists the checks CI runs.
+Requirements:
+
+- Python 3.11 or newer
+- [uv](https://docs.astral.sh/uv/), which runs the checks with the ruff and Python 3.11 that CI pins
+- On macOS, Swift for the watcher
+
+`python3 -m unittest discover tests` runs the tests, and `AGENTS.md` lists the checks CI runs.
 
 ## License
 
